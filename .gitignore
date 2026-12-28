@@ -1,0 +1,57 @@
+
+# Python cache
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual environment
+venv/
+.venv/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+
+# Patient records and private files
+storage/
+!storage/.gitkeep
+
+# Backups
+backups/
+!backups/.gitkeep
+
+# Logs
+*.log
+logs/
+
+# Temporary files
+*.tmp
+*.temp
+.DS_Store
+Thumbs.db
+
+# IDE settings
+.vscode/
+.idea/
+
+# Test and coverage files
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Local backup and maintenance scripts
+*.backup
+*.backup_*
+backend/reset_admin_password.py
+backend/reset_demo_admin_password.py
+
+# Local patch scripts
+patch_reports_html.py
+patch_reports_js.py
+patch_reports_release_pdf.py

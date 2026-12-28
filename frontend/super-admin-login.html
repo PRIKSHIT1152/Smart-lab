@@ -1,0 +1,110 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Lab | Super Admin Login</title>
+    <link rel="stylesheet" href="/css/super-admin.css">
+</head>
+<body class="login-page">
+
+<main class="login-layout">
+    <section class="login-brand">
+        <div class="brand-content">
+            <div class="brand-logo">SL</div>
+            <p class="brand-kicker">PATHOLOGY MANAGEMENT PLATFORM</p>
+            <h1>Smart Lab</h1>
+            <p class="brand-description">
+                One platform. Multiple laboratories.
+                Secure, organised and connected lab management.
+            </p>
+
+            <div class="brand-features">
+                <div>✓ Multi-Lab Management</div>
+                <div>✓ Secure Staff Access</div>
+                <div>✓ Centralised Administration</div>
+            </div>
+        </div>
+        <div class="brand-orb orb-one"></div>
+        <div class="brand-orb orb-two"></div>
+        <div class="brand-footer">SMART LAB SaaS · CENTRAL CONTROL</div>
+    </section>
+
+    <section class="login-side">
+        <div class="login-topbar">
+            <span class="secure-label">🔒 Secure Admin Access</span>
+            <button type="button" id="languageToggle" class="language-button">हिन्दी</button>
+        </div>
+
+        <div class="login-card">
+            <div class="login-icon">✦</div>
+            <p class="form-eyebrow" id="eyebrow">CENTRAL ADMINISTRATION</p>
+            <h2 id="loginTitle">Welcome back</h2>
+            <p class="form-subtitle" id="loginSubtitle">
+                Sign in to manage your Smart Lab network.
+            </p>
+
+            <form id="superAdminLoginForm">
+                <label for="username" id="usernameLabel">Username</label>
+                <input
+                    type="text"
+                    id="username"
+                    name="username"
+                    placeholder="Enter Super Admin username"
+                    autocomplete="username"
+                    required
+                    maxlength="80"
+                >
+
+                <div class="password-heading">
+                    <label for="password" id="passwordLabel">Password</label>
+                </div>
+
+                <div class="password-wrap">
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Enter your password"
+                        autocomplete="current-password"
+                        required
+                    >
+                    <button
+                        type="button"
+                        id="togglePassword"
+                        class="show-password"
+                        aria-label="Show password"
+                    >Show</button>
+                </div>
+
+                <div id="loginMessage" class="login-message" role="alert"></div>
+
+                <button type="submit" id="loginButton" class="primary-button">
+                    <span id="loginButtonText">Sign In Securely</span>
+                    <span class="button-arrow">→</span>
+                </button>
+            </form>
+
+            
+            <a class="login-switch-link" id="switchToLabAdmin"
+               href="/login.html">
+                Switch to Lab Admin Login ?
+            </a>
+
+            <div class="login-divider"><span id="accessText">Authorised access only</span></div>
+
+            <p class="login-help" id="helpText">
+                This portal is reserved for Smart Lab Super Administrators.
+            </p>
+        </div>
+
+        <footer class="login-footer">
+            <span>© <span id="currentYear"></span> Smart Lab</span>
+            <span>Multi-Lab SaaS Platform</span>
+        </footer>
+    </section>
+</main>
+
+<script src="/js/super-admin-login.js"></script>
+</body>
+</html>

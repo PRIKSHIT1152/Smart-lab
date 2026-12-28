@@ -1,0 +1,177 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Lab | Dashboard</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<div class="app">
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">SL</div>
+            <div>
+                <h2>SMART LAB</h2>
+                <small>Pathology Management</small>
+            </div>
+        </div>
+
+        <div class="menu-title">MAIN MENU</div>
+
+        <nav class="sidebar-nav">
+            <a class="nav-link active" href="/index.html">Dashboard</a>
+            <a class="nav-link" href="/patients.html">Patients</a>
+            <a class="nav-link" href="/tests.html">Test Master</a>
+            <a class="nav-link" href="/booking.html">Bookings & Billing</a>
+            <a class="nav-link" href="/samples.html">Sample Collection</a>
+            <a class="nav-link" href="/reports.html">Reports</a>
+            <a class="nav-link" href="/payments.html">Payment Ledger</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="system-status">
+                <span class="status-dot"></span>
+                <span>System Online</span>
+            </div>
+            <button id="logoutBtn" class="logout-btn" type="button">Logout</button>
+            <small>Smart Lab v1.0</small>
+        </div>
+    </aside>
+
+    <main class="main">
+        <header class="topbar">
+            <div>
+                <h2 data-i18n="dashboard">Dashboard</h2>
+                <p data-i18n="welcome">Welcome to your laboratory management system.</p>
+            </div>
+
+            <div class="top-actions">
+                <select id="languageSelect" aria-label="Select language">
+                    <option value="en">English</option>
+                    <option value="hi">Hindi</option>
+                </select>
+                <div class="admin-profile">
+                    <div class="avatar">A</div>
+                    <div>
+                        <strong>Administrator</strong>
+                        <small data-i18n="adminRole">Admin</small>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <section id="dashboard" class="content">
+            <div class="page-heading">
+                <div>
+                    <h1 data-i18n="overview">Dashboard Overview</h1>
+                    <p data-i18n="overviewDesc">Your laboratory activity at a glance.</p>
+                </div>
+                <div class="date-display" id="todayDate">--</div>
+            </div>
+
+            <div class="stats-grid">
+                <article class="stat-card blue">
+                    <div class="stat-top">
+                        <span data-i18n="totalPatients">Total Patients</span>
+                        <span class="stat-icon"></span>
+                    </div>
+                    <strong id="totalPatientsCount">0</strong>
+                    <small data-i18n="registeredPatients">Registered patients</small>
+                </article>
+
+                <article class="stat-card purple">
+                    <div class="stat-top">
+                        <span data-i18n="todayBookings">Today's Bookings</span>
+                        <span class="stat-icon"></span>
+                    </div>
+                    <strong id="todayBookingsCount">0</strong>
+                    <small data-i18n="bookingsToday">Bookings today</small>
+                </article>
+
+                <article class="stat-card orange">
+                    <div class="stat-top">
+                        <span data-i18n="pendingSamples">Pending Samples</span>
+                        <span class="stat-icon"></span>
+                    </div>
+                    <strong id="pendingSamplesCount">0</strong>
+                    <small data-i18n="awaitingProcessing">Awaiting processing</small>
+                </article>
+
+                <article class="stat-card red">
+                    <div class="stat-top">
+                        <span data-i18n="pendingReports">Pending Reports</span>
+                        <span class="stat-icon"> </span>
+                    </div>
+                    <strong id="pendingReportsCount">0</strong>
+                    <small data-i18n="awaitingVerification">Awaiting verification</small>
+                </article>
+
+                <article class="stat-card green">
+                    <div class="stat-top">
+                        <span data-i18n="completedReports">Completed Reports</span>
+                        <span class="stat-icon"></span>
+                    </div>
+                    <strong id="completedReportsCount">0</strong>
+                    <small data-i18n="verifiedReports">Verified reports</small>
+                </article>
+
+                <article class="stat-card teal">
+                    <div class="stat-top">
+                        <span data-i18n="todaysCollection">Today's Collection</span>
+                        <span class="stat-icon"></span>
+                    </div>
+                    <strong id="todayCollectionCount">0</strong>
+                    <small data-i18n="paymentsReceived">Payments received today</small>
+                </article>
+            </div>
+
+            <div class="bottom-grid">
+                <section class="panel">
+                    <div class="panel-heading">
+                        <h3 data-i18n="quickActions">Quick Actions</h3>
+                    </div>
+                    <div class="quick-actions">
+                        <button type="button" class="quick-btn" data-i18n="registerPatient">+ Register Patient</button>
+                        <button type="button" class="quick-btn" data-i18n="newBooking">+ New Booking</button>
+                        <button type="button" class="quick-btn" data-i18n="collectSample">+ Collect Sample</button>
+                        <button type="button" class="quick-btn" data-i18n="viewReports">View Reports</button>
+                    </div>
+                    <p class="note" data-i18n="comingSoon">These modules will be connected as development progresses.</p>
+                </section>
+
+                <section class="panel">
+                    <div class="panel-heading">
+                        <h3 data-i18n="systemHealth">System Health</h3>
+                    </div>
+                    <div class="health-row">
+                        <span data-i18n="backendServer">Backend Server</span>
+                        <strong id="backendStatus">Checking...</strong>
+                    </div>
+                    <div class="health-row">
+                        <span data-i18n="database">Database</span>
+                        <strong id="databaseStatus">Checking...</strong>
+                    </div>
+                    <p class="note" id="healthMessage">Connecting to Smart Lab...</p>
+                </section>
+            </div>
+
+            <footer>
+                Smart Lab Â© 2026 Â· <span data-i18n="footerText">Pathology Laboratory Management System</span>
+            </footer>
+        </section>
+    </main>
+</div>
+
+<script src="/js/app.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+

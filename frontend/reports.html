@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reports | Smart Lab</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/reports.css">
+</head>
+<body>
+<div class="app">
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">SL</div>
+            <div>
+                <h2>SMART LAB</h2>
+                <small>Pathology Management</small>
+            </div>
+        </div>
+
+        <div class="menu-title">MAIN MENU</div>
+
+        <nav class="sidebar-nav">
+            <a class="nav-link" href="/index.html">Dashboard</a>
+            <a class="nav-link" href="/patients.html">Patients</a>
+            <a class="nav-link" href="/tests.html">Test Master</a>
+            <a class="nav-link" href="/booking.html">Bookings & Billing</a>
+            <a class="nav-link" href="/samples.html">Sample Collection</a>
+            <a class="nav-link active" href="/reports.html">Reports</a>
+            <a class="nav-link" href="/payments.html">Payment Ledger</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="system-status">
+                <span class="status-dot"></span>
+                <span>System Online</span>
+            </div>
+            <button id="logoutBtn" class="logout-btn" type="button">Logout</button>
+            <small>Smart Lab v1.0</small>
+        </div>
+    </aside>
+
+    <main class="main">
+        <header class="topbar">
+            <div>
+                <h2>Reports Management</h2>
+                <p>Enter test results, review and approve laboratory reports.</p>
+            </div>
+            <div class="top-actions">
+                <span class="user-label">Lab Admin</span>
+            </div>
+        </header>
+
+        <div class="reports-container">
+            <div id="messageBox" class="report-message" hidden></div>
+
+            <section class="report-stats">
+                <article class="report-stat">
+                    <span>Total Reports</span>
+                    <strong id="totalReports">0</strong>
+                </article>
+                <article class="report-stat pending">
+                    <span>Pending Results</span>
+                    <strong id="pendingReports">0</strong>
+                </article>
+                <article class="report-stat review">
+                    <span>Under Review</span>
+                    <strong id="reviewReports">0</strong>
+                </article>
+                <article class="report-stat approved">
+                    <span>Approved</span>
+                    <strong id="approvedReports">0</strong>
+                </article>
+                <article class="report-stat released">
+                    <span>Released</span>
+                    <strong id="releasedReports">0</strong>
+                </article>
+            </section>
+
+            <section class="report-panel">
+                <div class="report-heading">
+                    <div>
+                        <h3>Report Register</h3>
+                        <p>Each booked test will have its own report.</p>
+                    </div>
+                    <button id="refreshBtn" class="secondary-btn">Refresh</button>
+                </div>
+
+                <div class="report-filters">
+                    <input id="searchInput" type="search"
+                        placeholder="Search patient, booking ID, report or test...">
+                    <select id="statusFilter">
+                        <option value="">All Statuses</option>
+                        <option value="draft">Draft</option>
+                        <option value="entered">Results Entered</option>
+                        <option value="under_review">Under Review</option>
+                        <option value="approved">Approved</option>
+                        <option value="released">Released</option>
+                    </select>
+                </div>
+
+                <div class="report-table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Report ID</th>
+                                <th>Booking</th>
+                                <th>Patient</th>
+                                <th>Test</th>
+                                <th>Sample</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="reportsTableBody">
+                            <tr><td colspan="7" class="empty-state">Loading reports...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="resultEntryPanel" class="report-panel result-entry-panel" hidden>
+                <div class="report-heading">
+                    <div>
+                        <h3>Result Entry</h3>
+                        <p id="resultEntrySubtitle">Enter actual laboratory test results.</p>
+                    </div>
+                    <button type="button" id="closeResultEntryBtn" class="secondary-btn">Close</button>
+                </div>
+
+                <div id="resultEntryMessage" class="report-message" hidden></div>
+
+                <div class="result-report-meta">
+                    <div>
+                        <span>Report Code</span>
+                        <strong id="entryReportCode">-</strong>
+                    </div>
+                    <div>
+                        <span>Report Status</span>
+                        <strong id="entryReportStatus">Draft</strong>
+                    </div>
+                </div>
+
+                <div id="parameterResultsSection">
+                    <h4>Test Parameters</h4>
+                    <div class="report-table-wrap">
+                        <table class="result-entry-table">
+                            <thead>
+                                <tr>
+                                    <th>Parameter</th>
+                                    <th>Result</th>
+                                    <th>Unit</th>
+                                    <th>Reference Range</th>
+                                    <th>Flag</th>
+                                    <th>Remarks</th>
+                                </tr>
+                            </thead>
+                            <tbody id="resultParametersBody">
+                                <tr>
+                                    <td colspan="6" class="empty-state">Select a report to enter results.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div id="generalResultSection" class="general-result-section">
+                    <label for="resultTextInput">Result Text</label>
+                    <textarea id="resultTextInput" rows="3"
+                        placeholder="Enter actual test result..."></textarea>
+
+                    <label for="interpretationInput">Interpretation / Remarks</label>
+                    <textarea id="interpretationInput" rows="3"
+                        placeholder="Enter interpretation, if applicable..."></textarea>
+                </div>
+
+                <div class="result-entry-actions">
+                    <span id="resultEntryStatusNote">Only actual verified laboratory values should be entered.</span>
+                    <button type="button" id="saveResultsBtn" class="secondary-btn">Save Results</button>
+                </div>
+                <div id="reportWorkflowActions" class="report-workflow-actions" hidden>
+                    <h3>Report Actions</h3>
+
+                    <div id="reviewActionGroup" class="workflow-action-card" hidden>
+                        <div>
+                            <strong>Submit for Clinical Review</strong>
+                            <p>Submit completed results for clinical review.</p>
+                        </div>
+                        <button type="button" id="submitReviewBtn" class="primary-btn">
+                            Submit for Review
+                        </button>
+                    </div>
+
+                    <div id="approvalActionGroup" class="workflow-action-card" hidden>
+                        <div>
+                            <strong>Clinical Approval</strong>
+                            <p>Choose an authorised approver and verify their private PIN.</p>
+                        </div>
+
+                        <label for="approverSelect">Authorised Approver</label>
+                        <select id="approverSelect">
+                            <option value="">Loading approvers...</option>
+                        </select>
+
+                        <label for="approvalPin">6-digit Approval PIN</label>
+                        <input
+                            type="password"
+                            id="approvalPin"
+                            inputmode="numeric"
+                            maxlength="6"
+                            pattern="[0-9]{6}"
+                            autocomplete="off"
+                            placeholder="Enter private 6-digit PIN"
+                        >
+
+                        <label for="approvalNote">Approval Note (optional)</label>
+                        <textarea id="approvalNote" rows="2"
+                            maxlength="1000"
+                            placeholder="Optional clinical approval note"></textarea>
+
+                        <button type="button" id="approveReportBtn" class="primary-btn">
+                            Verify PIN & Approve
+                        </button>
+
+                        <div class="approver-registration">
+                            <h4>Register an Authorised Approver</h4>
+                            <p>Lab Admin can register an approver. Keep the new PIN private.</p>
+
+                            <label for="newApproverName">Full Name</label>
+                            <input type="text" id="newApproverName" maxlength="120"
+                                placeholder="Approver full name">
+
+                            <label for="newApproverQualification">Qualification</label>
+                            <input type="text" id="newApproverQualification" maxlength="150"
+                                placeholder="e.g. MD Pathology">
+
+                            <label for="newApproverRegistration">Medical Registration Number</label>
+                            <input type="text" id="newApproverRegistration" maxlength="100"
+                                placeholder="Registration number">
+
+                            <label for="newApproverPin">Set Private 6-digit PIN</label>
+                            <input type="password" id="newApproverPin"
+                                inputmode="numeric" maxlength="6"
+                                autocomplete="new-password"
+                                placeholder="Set a new 6-digit PIN">
+
+                            <button type="button" id="createApproverBtn" class="secondary-btn">
+                                Register Approver
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="releaseActionGroup" class="workflow-action-card" hidden>
+                        <div>
+                            <strong>Release Report</strong>
+                            <p id="releaseEligibilityNote">
+                                Report release requires clinical approval and accepted payment.
+                            </p>
+                        </div>
+                        <button type="button" id="releaseReportBtn" class="primary-btn">
+                            Release Report
+                        </button>
+                    </div>
+
+                    <div id="pdfActionGroup" class="workflow-action-card" hidden>
+                        <div>
+                            <strong>Released Report PDF</strong>
+                            <p>Download the released report as a PDF file.</p>
+                        </div>
+                        <button type="button" id="downloadReportPdfBtn" class="secondary-btn">
+                            Download PDF
+                        </button>
+                    </div>
+                </div>
+
+            </section>
+            <section class="report-panel report-workflow">
+                <h3>Report Workflow</h3>
+                <div class="workflow-steps">
+                    <div><strong>1. Result Entry</strong><span>Enter test parameter results.</span></div>
+                    <div><strong>2. Review</strong><span>Check values and reference ranges.</span></div>
+                    <div><strong>3. Clinical Approval</strong><span>Authorised approver identity and registration.</span></div>
+                    <div><strong>4. PDF & Delivery</strong><span>Generate PDF and check payment eligibility before delivery.</span></div>
+                </div>
+                <p class="workflow-note">
+                    Clinical approval and payment status are separate controls.
+                    A payment update will never automatically approve a medical report.
+                </p>
+            </section>
+        </div>
+    </main>
+</div>
+<script src="/js/reports.js"></script>
+</body>
+</html>
+

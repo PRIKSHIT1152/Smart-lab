@@ -1,0 +1,176 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Lab - Patient Management</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <style>
+        .patient-page { padding: 24px; max-width: 1400px; margin: auto; }
+        .patient-header {
+            display: flex; justify-content: space-between;
+            align-items: center; gap: 12px; flex-wrap: wrap;
+            margin-bottom: 22px;
+        }
+        .patient-header h1 { margin: 0 0 6px; }
+        .patient-header p { margin: 0; color: #718096; }
+        .patient-panel {
+            background: white; padding: 22px; border-radius: 14px;
+            margin-bottom: 22px; box-shadow: 0 3px 15px rgba(0,0,0,.04);
+        }
+        .patient-form {
+            display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+        }
+        .patient-form label { display: block; font-weight: 600; margin-bottom: 7px; }
+        .patient-form input, .patient-form select, .patient-form textarea,
+        .search-row input, .patient-header select {
+            width: 100%; padding: 11px 12px; border: 1px solid #dce2eb;
+            border-radius: 8px; font-size: 14px; background: white;
+        }
+        .patient-form textarea { min-height: 75px; resize: vertical; }
+        .full-width { grid-column: 1 / -1; }
+        .patient-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+        .patient-btn {
+            padding: 11px 17px; border: 0; border-radius: 8px;
+            cursor: pointer; font-weight: 600;
+        }
+        .primary-btn { background: #243b64; color: white; }
+        .secondary-btn { background: #edf1f7; color: #243b64; }
+        .danger-btn { background: #fff0f0; color: #c0392b; }
+        .search-row { display: flex; gap: 10px; margin: 14px 0 18px; }
+        .table-wrap { overflow-x: auto; }
+        .patient-table { width: 100%; border-collapse: collapse; min-width: 750px; }
+        .patient-table th, .patient-table td {
+            text-align: left; padding: 13px 10px;
+            border-bottom: 1px solid #edf0f5; font-size: 14px;
+        }
+        .patient-table th { color: #526078; background: #f7f9fc; }
+        .patient-table td button { margin: 2px; }
+        #formMessage, #listMessage { margin-top: 12px; font-size: 14px; }
+        .muted { color: #718096; }
+        @media(max-width:650px) {
+            .patient-page { padding: 14px; }
+            .patient-form { grid-template-columns: 1fr; }
+            .full-width { grid-column: auto; }
+            .search-row { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+    <div class="app">
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">SL</div>
+            <div>
+                <h2>SMART LAB</h2>
+                <small>Pathology Management</small>
+            </div>
+        </div>
+
+        <div class="menu-title">MAIN MENU</div>
+
+        <nav class="sidebar-nav">
+            <a class="nav-link" href="/index.html">Dashboard</a>
+            <a class="nav-link active" href="/patients.html">Patients</a>
+            <a class="nav-link" href="/tests.html">Test Master</a>
+            <a class="nav-link" href="/booking.html">Bookings & Billing</a>
+            <a class="nav-link" href="/samples.html">Sample Collection</a>
+            <a class="nav-link" href="/reports.html">Reports</a>
+            <a class="nav-link" href="/payments.html">Payment Ledger</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="system-status">
+                <span class="status-dot"></span>
+                <span>System Online</span>
+            </div>
+            <button id="logoutButton" class="logout-btn" type="button">Logout</button>
+            <small>Smart Lab v1.0</small>
+        </div>
+    </aside>
+    <main class="patient-page">
+        <header class="patient-header">
+            <div>
+                <h1 id="pageTitle">Patient Management</h1>
+                <p id="pageSubtitle">Register and manage laboratory patients</p>
+            </div>
+            <div class="patient-actions">
+                <select id="languageSelect" aria-label="Language">
+                    <option value="en">English</option>
+                    <option value="hi">Hindi</option>
+                </select>
+                
+            </div>
+        </header>
+
+        <section class="patient-panel">
+            <h2 id="formTitle">Register New Patient</h2>
+            <form id="patientForm" class="patient-form">
+                <div>
+                    <label for="fullName" id="nameLabel">Full Name *</label>
+                    <input id="fullName" maxlength="150" required autocomplete="name">
+                </div>
+                <div>
+                    <label for="mobile" id="mobileLabel">Mobile Number *</label>
+                    <input id="mobile" type="tel" maxlength="15" minlength="10"
+                           inputmode="numeric" pattern="[0-9]{10,15}" required>
+                </div>
+                <div>
+                    <label for="age" id="ageLabel">Age</label>
+                    <input id="age" type="number" min="0" max="120">
+                </div>
+                <div>
+                    <label for="gender" id="genderLabel">Gender</label>
+                    <select id="gender">
+                        <option value="">Select Gender</option>
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                <div class="full-width">
+                    <label for="address" id="addressLabel">Address</label>
+                    <textarea id="address" maxlength="500"></textarea>
+                </div>
+                <div class="full-width patient-actions">
+                    <button class="patient-btn primary-btn" type="submit" id="saveButton">Save Patient</button>
+                    <button class="patient-btn secondary-btn" type="button" id="cancelEditButton" hidden>Cancel Edit</button>
+                </div>
+            </form>
+            <div id="formMessage" role="status"></div>
+        </section>
+
+        <section class="patient-panel">
+            <h2 id="listTitle">Patient Records</h2>
+            <div class="search-row">
+                <input id="searchInput" type="search"
+                       placeholder="Search by patient ID, name or mobile">
+                <button class="patient-btn primary-btn" id="searchButton" type="button">Search</button>
+                <button class="patient-btn secondary-btn" id="refreshButton" type="button">Refresh</button>
+            </div>
+            <div id="listMessage" class="muted" role="status"></div>
+            <div class="table-wrap">
+                <table class="patient-table">
+                    <thead>
+                        <tr>
+                            <th id="thCode">Patient ID</th>
+                            <th id="thName">Name</th>
+                            <th id="thMobile">Mobile</th>
+                            <th id="thAge">Age</th>
+                            <th id="thGender">Gender</th>
+                            <th id="thActions">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="patientTableBody"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script src="/js/patients.js"></script>
+</body>
+</html>
+
+

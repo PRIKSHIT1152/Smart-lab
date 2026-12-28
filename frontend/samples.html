@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sample Collection | Smart Lab</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/samples.css">
+</head>
+<body>
+<div class="app">
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">SL</div>
+            <div>
+                <h2>SMART LAB</h2>
+                <small>Pathology Management</small>
+            </div>
+        </div>
+
+        <div class="menu-title">MAIN MENU</div>
+
+        <nav class="sidebar-nav">
+            <a class="nav-link" href="/index.html">Dashboard</a>
+            <a class="nav-link" href="/patients.html">Patients</a>
+            <a class="nav-link" href="/tests.html">Test Master</a>
+            <a class="nav-link" href="/booking.html">Bookings & Billing</a>
+            <a class="nav-link active" href="/samples.html">Sample Collection</a>
+            <a class="nav-link" href="/reports.html">Reports</a>
+            <a class="nav-link" href="/payments.html">Payment Ledger</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="system-status">
+                <span class="status-dot"></span>
+                <span>System Online</span>
+            </div>
+            <button id="logoutBtn" class="logout-btn" type="button">Logout</button>
+            <small>Smart Lab v1.0</small>
+        </div>
+    </aside>
+
+    <main class="main">
+        <header class="topbar">
+            <div>
+                <h2>Sample Collection</h2>
+                <p>Generate, collect, receive and track laboratory samples.</p>
+            </div>
+            <div class="top-actions">
+                <span class="user-label">Lab Admin</span>
+            </div>
+        </header>
+
+        <div class="samples-container">
+            <div id="messageBox" class="sample-message" hidden></div>
+
+            <section class="sample-create panel">
+                <div>
+                    <h3>Generate Samples from Booking</h3>
+                    <p>Enter an existing booking ID to generate its sample records.</p>
+                </div>
+                <div class="generate-form">
+                    <input id="bookingIdInput" type="number" min="1" placeholder="Enter Booking ID">
+                    <button id="generateBtn" class="primary-btn">Generate Samples</button>
+                </div>
+            </section>
+
+            <section class="sample-stats">
+                <article class="sample-stat">
+                    <span>Total Samples</span>
+                    <strong id="totalCount">0</strong>
+                </article>
+                <article class="sample-stat pending">
+                    <span>Pending Collection</span>
+                    <strong id="pendingCount">0</strong>
+                </article>
+                <article class="sample-stat collected">
+                    <span>Collected</span>
+                    <strong id="collectedCount">0</strong>
+                </article>
+                <article class="sample-stat received">
+                    <span>Received</span>
+                    <strong id="receivedCount">0</strong>
+                </article>
+                <article class="sample-stat rejected">
+                    <span>Rejected</span>
+                    <strong id="rejectedCount">0</strong>
+                </article>
+            </section>
+
+            <section class="panel sample-list-panel">
+                <div class="sample-heading">
+                    <div>
+                        <h3>Sample Register</h3>
+                        <p>View and update sample collection status.</p>
+                    </div>
+                    <button id="refreshBtn" class="secondary-btn">↻ Refresh</button>
+                </div>
+
+                <div class="sample-filters">
+                    <input id="searchInput" type="search" placeholder="Search sample code, booking ID or sample type...">
+                    <select id="statusFilter">
+                        <option value="">All Statuses</option>
+                        <option value="pending_collection">Pending Collection</option>
+                        <option value="collected">Collected</option>
+                        <option value="received">Received</option>
+                        <option value="rejected">Rejected</option>
+                        <option value="cancelled">Cancelled</option>
+                    </select>
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Sample Code / Barcode</th>
+                                <th>Booking ID</th>
+                                <th>Sample Type</th>
+                                <th>Status</th>
+                                <th>Created</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="samplesTableBody">
+                            <tr><td colspan="6" class="empty-state">Loading samples...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="detailPanel" class="panel detail-panel" hidden>
+                <div class="sample-heading">
+                    <div>
+                        <h3>Sample Details</h3>
+                        <p id="detailSubtitle">Sample information and status history</p>
+                    </div>
+                    <button id="closeDetailBtn" class="secondary-btn">Close</button>
+                </div>
+                <div id="detailContent"></div>
+            </section>
+        </div>
+    </main>
+</div>
+<script src="/js/samples.js"></script>
+</body>
+</html>
+
+

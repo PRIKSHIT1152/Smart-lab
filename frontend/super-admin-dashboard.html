@@ -1,0 +1,219 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Lab | Super Admin</title>
+    <link rel="stylesheet" href="/css/super-admin.css">
+</head>
+<body class="dashboard-page">
+
+<div class="dashboard-shell">
+
+    <aside class="dashboard-sidebar">
+        <div class="dashboard-brand">
+            <div class="dashboard-brand-mark">SL</div>
+            <div>
+                <strong>Smart Lab</strong>
+                <small>SUPER ADMIN PANEL</small>
+            </div>
+        </div>
+
+        <p class="sidebar-caption">MAIN MENU</p>
+        <nav>
+            <a class="sidebar-link active" href="/super-admin-dashboard.html">▦ Dashboard</a>
+            <a class="sidebar-link" href="#registerLab">＋ Register Lab</a>
+            <a class="sidebar-link" href="#labsList">▤ All Laboratories</a>
+        </nav>
+
+        <p class="sidebar-caption">SYSTEM</p>
+        <div class="sidebar-link disabled">⚙ Settings — Coming Soon</div>
+    </aside>
+
+    <main class="dashboard-main">
+
+        <header class="dashboard-topbar">
+            <div>
+                <h1>Super Admin Dashboard</h1>
+                <small>Central Multi-Lab Management</small>
+            </div>
+
+            <div class="admin-profile">
+                <div class="admin-avatar" id="adminInitials">SA</div>
+                <div class="admin-meta">
+                    <strong id="adminName">Super Administrator</strong>
+                    <small>Super Admin</small>
+                </div>
+                <button type="button" id="logoutButton" class="logout-button">
+                    Logout
+                </button>
+            </div>
+        </header>
+
+        <section class="dashboard-welcome">
+            <h2 id="welcomeTitle">Welcome to Smart Lab</h2>
+            <p>Manage registered pathology laboratories from one place.</p>
+        </section>
+
+        <section class="stat-grid">
+            <article class="stat-card">
+                <small>Total Laboratories</small>
+                <strong id="totalLabs">—</strong>
+            </article>
+
+            <article class="stat-card">
+                <small>Active Laboratories</small>
+                <strong id="activeLabs">—</strong>
+            </article>
+
+            <article class="stat-card">
+                <small>Pending Activation</small>
+                <strong id="pendingLabs">—</strong>
+            </article>
+
+            <article class="stat-card">
+                <small>Platform</small>
+                <strong class="platform-name">SaaS</strong>
+            </article>
+        </section>
+
+        <section class="dashboard-panel register-panel" id="registerLab">
+            <div class="section-heading">
+                <div>
+                    <h3>Register New Laboratory</h3>
+                    <p>Create a laboratory account and its first Lab Admin.</p>
+                </div>
+                <span class="coming-label">Super Admin Only</span>
+            </div>
+
+            <form id="registerLabForm">
+
+                <h4>Laboratory Information</h4>
+
+                <div class="form-grid">
+                    <div>
+                        <label for="lab_name">Laboratory Name *</label>
+                        <input id="lab_name" name="lab_name"
+                               required minlength="2" maxlength="150">
+                    </div>
+
+                    <div>
+                        <label for="owner_name">Owner Name *</label>
+                        <input id="owner_name" name="owner_name"
+                               required minlength="2" maxlength="120">
+                    </div>
+
+                    <div>
+                        <label for="phone">Mobile Number *</label>
+                        <input id="phone" name="phone"
+                               required maxlength="20"
+                               placeholder="9876543210">
+                    </div>
+
+                    <div>
+                        <label for="email">Email</label>
+                        <input id="email" name="email"
+                               type="email" maxlength="150">
+                    </div>
+
+                    <div class="full-width">
+                        <label for="address">Complete Address</label>
+                        <textarea id="address" name="address"
+                                  rows="3" maxlength="1000"></textarea>
+                    </div>
+                </div>
+
+                <h4>First Lab Admin Account</h4>
+
+                <div class="form-grid">
+                    <div>
+                        <label for="admin_full_name">Admin Full Name *</label>
+                        <input id="admin_full_name"
+                               name="admin_full_name"
+                               required minlength="2" maxlength="120">
+                    </div>
+
+                    <div>
+                        <label for="admin_username">Admin Username *</label>
+                        <input id="admin_username"
+                               name="admin_username"
+                               required minlength="4" maxlength="80"
+                               autocomplete="off">
+                    </div>
+
+                    <div class="full-width">
+                        <label for="admin_password">Temporary Password *</label>
+                        <input id="admin_password"
+                               name="admin_password"
+                               type="password"
+                               required minlength="12" maxlength="128"
+                               autocomplete="new-password">
+                        <small class="field-hint">
+                            Minimum 12 characters, including a letter and a number.
+                        </small>
+                    </div>
+                </div>
+
+                <div id="registrationMessage"
+                     class="form-message" role="status"></div>
+
+                <div class="form-actions">
+                    <button type="reset" class="secondary-button">
+                        Clear Form
+                    </button>
+
+                    <button type="submit" id="registerButton"
+                            class="primary-button form-submit">
+                        Register Laboratory →
+                    </button>
+                </div>
+            </form>
+
+            <p class="security-note">
+                New laboratories remain inactive until tenant data isolation
+                and security checks are completed.
+            </p>
+        </section>
+
+        <section class="dashboard-panel labs-panel" id="labsList">
+            <div class="section-heading">
+                <div>
+                    <h3>Registered Laboratories</h3>
+                    <p>All laboratories registered on Smart Lab.</p>
+                </div>
+
+                <button type="button" id="refreshLabs"
+                        class="secondary-button">
+                    ↻ Refresh
+                </button>
+            </div>
+
+            <div class="table-wrap">
+                <table class="labs-table">
+                    <thead>
+                        <tr>
+                            <th>Lab Code</th>
+                            <th>Laboratory Name</th>
+                            <th>Owner</th>
+                            <th>Mobile</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="labsTableBody">
+                        <tr>
+                            <td colspan="6">Loading laboratories...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div id="labsMessage" class="table-message"></div>
+        </section>
+
+    </main>
+</div>
+
+<script src="/js/super-admin-dashboard.js"></script>
+</body>
+</html>

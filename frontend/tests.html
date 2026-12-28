@@ -1,0 +1,215 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Master | Smart Lab</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/tests.css">
+</head>
+<body>
+<div class="tm-layout">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">SL</div>
+            <div>
+                <h2>SMART LAB</h2>
+                <small>Pathology Management</small>
+            </div>
+        </div>
+
+        <div class="menu-title">MAIN MENU</div>
+
+        <nav class="sidebar-nav">
+            <a class="nav-link" href="/index.html">Dashboard</a>
+            <a class="nav-link" href="/patients.html">Patients</a>
+            <a class="nav-link active" href="/tests.html">Test Master</a>
+            <a class="nav-link" href="/booking.html">Bookings & Billing</a>
+            <a class="nav-link" href="/samples.html">Sample Collection</a>
+            <a class="nav-link" href="/reports.html">Reports</a>
+            <a class="nav-link" href="/payments.html">Payment Ledger</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="system-status">
+                <span class="status-dot"></span>
+                <span>System Online</span>
+            </div>
+            <button id="logoutBtn" class="logout-btn" type="button"><span data-en="Logout" data-hi="??????">Logout</span></button>
+            <small>Smart Lab v1.0</small>
+        </div>
+    </aside>
+
+    <main class="tm-main">
+        <header class="tm-header">
+            <div>
+                <h1 data-en="Test Master" data-hi="à¤Ÿà¥‡à¤¸à¥à¤Ÿ à¤®à¤¾à¤¸à¥à¤Ÿà¤°">Test Master</h1>
+                <p data-en="Manage laboratory tests and parameters"
+                   data-hi="à¤²à¥ˆà¤¬ à¤Ÿà¥‡à¤¸à¥à¤Ÿ à¤”à¤° à¤‰à¤¨à¤•à¥‡ à¤ªà¥ˆà¤°à¤¾à¤®à¥€à¤Ÿà¤° à¤®à¥ˆà¤¨à¥‡à¤œ à¤•à¤°à¥‡à¤‚">
+                    Manage laboratory tests and parameters
+                </p>
+            </div>
+            <select id="languageSelect" class="tm-language">
+                <option value="en">English</option>
+                <option value="hi">à¤¹à¤¿à¤‚à¤¦à¥€</option>
+            </select>
+        </header>
+
+        <section class="tm-stats">
+            <div class="tm-stat-card">
+                <span data-en="Total Tests" data-hi="à¤•à¥à¤² à¤Ÿà¥‡à¤¸à¥à¤Ÿ">Total Tests</span>
+                <strong id="totalTests">0</strong>
+            </div>
+            <div class="tm-stat-card">
+                <span data-en="Individual Tests" data-hi="à¤‡à¤‚à¤¡à¤¿à¤µà¤¿à¤œà¥à¤…à¤² à¤Ÿà¥‡à¤¸à¥à¤Ÿ">Individual Tests</span>
+                <strong id="individualTests">0</strong>
+            </div>
+            <div class="tm-stat-card">
+                <span data-en="Profiles / Panels" data-hi="à¤ªà¥à¤°à¥‹à¤«à¤¾à¤‡à¤² / à¤ªà¥ˆà¤¨à¤²">Profiles / Panels</span>
+                <strong id="profileTests">0</strong>
+            </div>
+        </section>
+
+        <section class="tm-content">
+            <div class="tm-section-heading">
+                <div>
+                    <h2 data-en="Laboratory Test List" data-hi="à¤²à¥ˆà¤¬ à¤Ÿà¥‡à¤¸à¥à¤Ÿ à¤²à¤¿à¤¸à¥à¤Ÿ">Laboratory Test List</h2>
+                    <p data-en="Add, edit, search or deactivate tests"
+                       data-hi="à¤Ÿà¥‡à¤¸à¥à¤Ÿ à¤œà¥‹à¤¡à¤¼à¥‡à¤‚, à¤à¤¡à¤¿à¤Ÿ à¤•à¤°à¥‡à¤‚, à¤–à¥‹à¤œà¥‡à¤‚ à¤¯à¤¾ à¤¬à¤‚à¤¦ à¤•à¤°à¥‡à¤‚">
+                        Add, edit, search or deactivate tests
+                    </p>
+                </div>
+                <button id="addTestBtn" class="tm-primary-btn">
+                    + <span data-en="Add New Test" data-hi="à¤¨à¤¯à¤¾ à¤Ÿà¥‡à¤¸à¥à¤Ÿ à¤œà¥‹à¤¡à¤¼à¥‡à¤‚">Add New Test</span>
+                </button>
+            </div>
+
+            <div class="tm-toolbar">
+                <input id="searchInput" type="search"
+                       placeholder="Search by test name or code..."
+                       data-placeholder-en="Search by test name or code..."
+                       data-placeholder-hi="à¤Ÿà¥‡à¤¸à¥à¤Ÿ à¤¨à¤¾à¤® à¤¯à¤¾ à¤•à¥‹à¤¡ à¤¸à¥‡ à¤–à¥‹à¤œà¥‡à¤‚...">
+                <select id="typeFilter">
+                    <option value="" data-en="All Types" data-hi="à¤¸à¤­à¥€ à¤ªà¥à¤°à¤•à¤¾à¤°">All Types</option>
+                    <option value="individual" data-en="Individual" data-hi="à¤‡à¤‚à¤¡à¤¿à¤µà¤¿à¤œà¥à¤…à¤²">Individual</option>
+                    <option value="profile" data-en="Profile / Panel" data-hi="à¤ªà¥à¤°à¥‹à¤«à¤¾à¤‡à¤² / à¤ªà¥ˆà¤¨à¤²">Profile / Panel</option>
+                </select>
+            </div>
+
+            <div id="messageBox" class="tm-message" hidden></div>
+
+            <div class="tm-table-wrap">
+                <table class="tm-table">
+                    <thead>
+                        <tr>
+                            <th>Code</th>
+                            <th data-en="Test Name" data-hi="à¤Ÿà¥‡à¤¸à¥à¤Ÿ à¤•à¤¾ à¤¨à¤¾à¤®">Test Name</th>
+                            <th data-en="Type" data-hi="à¤ªà¥à¤°à¤•à¤¾à¤°">Type</th>
+                            <th data-en="Category" data-hi="à¤•à¥ˆà¤Ÿà¥‡à¤—à¤°à¥€">Category</th>
+                            <th data-en="Sample" data-hi="à¤¸à¥ˆà¤‚à¤ªà¤²">Sample</th>
+                            <th data-en="Price" data-hi="à¤•à¥€à¤®à¤¤">Price</th>
+                            <th data-en="Parameters" data-hi="à¤ªà¥ˆà¤°à¤¾à¤®à¥€à¤Ÿà¤°">Parameters</th>
+                            <th data-en="Actions" data-hi="à¤à¤•à¥à¤¶à¤¨">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="testsTableBody">
+                        <tr><td colspan="8" class="tm-empty">Loading tests...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+</div>
+
+<!-- Add / Edit Test Modal -->
+<div class="tm-modal" id="testModal" hidden>
+    <div class="tm-modal-card">
+        <div class="tm-modal-header">
+            <div>
+                <h2 id="modalTitle">Add New Test</h2>
+                <p data-en="Enter test details and parameters"
+                   data-hi="à¤Ÿà¥‡à¤¸à¥à¤Ÿ à¤•à¥€ à¤œà¤¾à¤¨à¤•à¤¾à¤°à¥€ à¤”à¤° à¤ªà¥ˆà¤°à¤¾à¤®à¥€à¤Ÿà¤° à¤­à¤°à¥‡à¤‚">
+                    Enter test details and parameters
+                </p>
+            </div>
+            <button type="button" id="closeModalBtn" class="tm-close">Ã—</button>
+        </div>
+
+        <form id="testForm">
+            <input type="hidden" id="testId">
+
+            <div class="tm-form-grid">
+                <label>
+                    <span data-en="Test Code *" data-hi="à¤Ÿà¥‡à¤¸à¥à¤Ÿ à¤•à¥‹à¤¡ *">Test Code *</span>
+                    <input id="testCode" required maxlength="30" placeholder="CBC001">
+                </label>
+                <label>
+                    <span data-en="Test Name *" data-hi="à¤Ÿà¥‡à¤¸à¥à¤Ÿ à¤•à¤¾ à¤¨à¤¾à¤® *">Test Name *</span>
+                    <input id="testName" required maxlength="150" placeholder="Complete Blood Count">
+                </label>
+                <label>
+                    <span data-en="Test Type *" data-hi="à¤Ÿà¥‡à¤¸à¥à¤Ÿ à¤•à¤¾ à¤ªà¥à¤°à¤•à¤¾à¤° *">Test Type *</span>
+                    <select id="testType" required>
+                        <option value="individual">Individual Test</option>
+                        <option value="profile">Profile / Panel</option>
+                    </select>
+                </label>
+                <label>
+                    <span data-en="Category *" data-hi="à¤•à¥ˆà¤Ÿà¥‡à¤—à¤°à¥€ *">Category *</span>
+                    <input id="testCategory" required placeholder="Hematology">
+                </label>
+                <label>
+                    <span data-en="Sample Type *" data-hi="à¤¸à¥ˆà¤‚à¤ªà¤² à¤•à¤¾ à¤ªà¥à¤°à¤•à¤¾à¤° *">Sample Type *</span>
+                    <input id="sampleType" required placeholder="EDTA Blood">
+                </label>
+                <label>
+                    <span data-en="Price (â‚¹) *" data-hi="à¤•à¥€à¤®à¤¤ (â‚¹) *">Price (â‚¹) *</span>
+                    <input id="testPrice" type="number" min="0" step="0.01" required value="0">
+                </label>
+            </div>
+
+            <label class="tm-description">
+                <span data-en="Description" data-hi="à¤µà¤¿à¤µà¤°à¤£">Description</span>
+                <textarea id="testDescription" rows="2" placeholder="Optional description"></textarea>
+            </label>
+
+            <div class="tm-parameter-heading">
+                <div>
+                    <h3 data-en="Test Parameters" data-hi="à¤Ÿà¥‡à¤¸à¥à¤Ÿ à¤ªà¥ˆà¤°à¤¾à¤®à¥€à¤Ÿà¤°">Test Parameters</h3>
+                    <small data-en="Add at least one parameter"
+                           data-hi="à¤•à¤® à¤¸à¥‡ à¤•à¤® à¤à¤• à¤ªà¥ˆà¤°à¤¾à¤®à¥€à¤Ÿà¤° à¤œà¥‹à¤¡à¤¼à¥‡à¤‚">Add at least one parameter</small>
+                </div>
+                <button type="button" id="addParameterBtn" class="tm-secondary-btn">+ Add Parameter</button>
+            </div>
+
+            <div class="tm-parameter-table-wrap">
+                <table class="tm-parameter-table">
+                    <thead>
+                        <tr>
+                            <th>Code</th>
+                            <th data-en="Parameter Name" data-hi="à¤ªà¥ˆà¤°à¤¾à¤®à¥€à¤Ÿà¤° à¤•à¤¾ à¤¨à¤¾à¤®">Parameter Name</th>
+                            <th data-en="Unit" data-hi="à¤¯à¥‚à¤¨à¤¿à¤Ÿ">Unit</th>
+                            <th data-en="Reference Range" data-hi="à¤°à¥‡à¤«à¤°à¥‡à¤‚à¤¸ à¤°à¥‡à¤‚à¤œ">Reference Range</th>
+                            <th data-en="Order" data-hi="à¤•à¥à¤°à¤®">Order</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody id="parametersBody"></tbody>
+                </table>
+            </div>
+
+            <div class="tm-form-actions">
+                <button type="button" id="cancelModalBtn" class="tm-cancel-btn">Cancel</button>
+                <button type="submit" id="saveTestBtn" class="tm-primary-btn">Save Test</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script src="/js/tests.js"></script>
+</body>
+</html>
+
+

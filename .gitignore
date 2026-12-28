@@ -55,3 +55,11 @@ backend/reset_demo_admin_password.py
 patch_reports_html.py
 patch_reports_js.py
 patch_reports_release_pdf.py
+
+# Private admin and password maintenance scripts
+backend/create_admin.py
+backend/create_super_admin.py
+backend/reset_admin_password.py
+create_admin.py
+create_super_admin.py
+reset_admin_password.py
